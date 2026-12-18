@@ -8,7 +8,7 @@ Use timestamps with a time zone and a distinct attempt ID for each dispatch or r
 
 | When | Write |
 |------|-------|
-| run created | contract summary, usage before start, ticket table with empty result columns |
+| run created | contract summary, usage mode and initial reading if tracked, ticket table with empty result columns |
 | permission preflight / recheck | host/session and path scope, coordinator/worker policies and sanitized evidence, ready/blocked/unknown, missing action/path coverage |
 | permission blocked | blocked_permission, ticket/role, sanitized action/command and host reason, returned denial or pending approval, live worker identity, last completed step, saved artifacts and recovery/integration pending |
 | execution preflight / recheck | actual loaded skill path/revision or fingerprint, host, runner, per-role launch paths, probe identity and independent termination evidence, ready/blocked/unknown and missing controls |
@@ -26,15 +26,16 @@ Use timestamps with a time zone and a distinct attempt ID for each dispatch or r
 | integrated / L0 accepted | source/integrated SHA or L0 manifest, each required check's fresh result or reviewer artifact and recorded equivalence; only then mark done |
 | parked | the question, options, recommendation, which tickets it blocks |
 | failed | last findings, where the patch is saved |
-| quota reading / wait | per-window confirmed remaining/reset and source, cumulative spend through the reading, estimate since and basis, pending reviews and in-flight work |
+| quota reading / wait | tracked mode: per-window confirmed remaining/reset and source, cumulative spend through the reading, estimate since and basis. Untracked mode: provider-reported quota limit and reset if known. Record pending reviews and in-flight work |
 | breaker tripped | which rule, what was running |
-| run closed | usage after, lessons for the next contract |
+| run closed | closing usage if tracked, lessons for the next contract |
 
 ```markdown
 # Pillow run — <date> <slug>
 - Contract: contract.md · Branch: <name> · Git level: L<n>
-- Usage at start: <window> <remaining>% (source) · Cap: <n>%
-- Cap ledger: <window identity/reset boundary> · Last confirmed remaining: <n>% (<time/source>) · Spent through reading: <n> points · Estimate since: <n> points (<basis>) · Earlier uncertain intervals: <references | none>
+- Usage mode: <tracked | untracked>
+- Usage at start (tracked only): <window> <remaining>% (source) · Cap: <n> points
+- Cap ledger (tracked only): <window identity/reset boundary> · Last confirmed remaining: <n>% (<time/source>) · Spent through reading: <n> points · Estimate since: <n> points (<basis>) · Earlier uncertain intervals: <references | none>
 - Permission preflight: <ready | blocked | unknown> · Current-host evidence: <contract reference> · Blocked actions: <none | sanitized list>
 - Execution preflight: <ready | blocked | unknown> · Loaded skill: <contract reference> · Timing and containment evidence: <reference>
 - Final review: <pending | pass | findings | blocked> · Scope/base: <reference> · Candidate: <HEAD + live-content inventory | cumulative manifest> · Spec/decisions: <fingerprints> · Evidence: <reference | none>
@@ -66,7 +67,7 @@ Use timestamps with a time zone and a distinct attempt ID for each dispatch or r
 
 ```markdown
 # Pillow handoff — <date> <slug>
-- Stopped at: <time> · Reason: quota (<remaining>%, reset <time>) | cap (<spent>/<cap> points) | deadline | breaker: <rule> | repository changed | blocked_permission | execution_timeout | worker_lost | execution_unavailable
+- Stopped at: <time> · Reason: quota (<remaining>% if tracked or provider limit, reset <time | unknown>) | cap (<spent>/<cap> points) | deadline | breaker: <rule> | repository changed | blocked_permission | execution_timeout | worker_lost | execution_unavailable
 - Resume no later than: <deadline>
 - Permission state: <ready | blocked | unknown> · Host/policy evidence: <reference> · Missing capability: <role/action/path | none>
 - Pending approval/live worker: <identity/action | none | unknown> · Recovery/integration: <verified | pending steps and actual saved artifacts>
@@ -81,7 +82,7 @@ Use timestamps with a time zone and a distinct attempt ID for each dispatch or r
 - Not started: 06, 07
 
 ## Next steps, in order
-1. Recheck current-host permission and execution readiness; reconcile active workers and command trees before recovery. Retain approved Git level and apply routing.md, the cap and the time limits.
+1. Recheck current-host permission and execution readiness; reconcile active workers and command trees before recovery. Retain approved Git level and apply the time limits and approved usage mode per routing.md.
 2. Review 03 with a fresh reviewer (round 2)
 3. Dispatch 06
 
@@ -89,7 +90,7 @@ Use timestamps with a time zone and a distinct attempt ID for each dispatch or r
 contract.md · runlog.md · tickets/03-*.md
 ```
 
-Resume reads this file, the contract and runlog's cap ledger. Reconcile unresolved `dispatching` entries before any new spawn, including worker preflight probes. Read-only reconciliation may proceed where allowed. Recheck [permissions.md](permissions.md) before cancellation, and [execution.md](execution.md) before continuing the frontier. Confirm termination before mutating recovery, then reconcile the working directory, snapshots, commit history and pending integration per workers.md. Apply these checks to old contracts too. Ask the Git question again only when the repository changed from outside. A recorded done ticket is never blindly replayed; cap and deadline stops remain stopped.
+Resume reads this file and the contract. Load the runlog's cap ledger in tracked mode. Reconcile unresolved `dispatching` entries before any new spawn, including worker preflight probes. Read-only reconciliation may proceed where allowed. Recheck [permissions.md](permissions.md) before cancellation, and [execution.md](execution.md) before continuing the frontier. Confirm termination before mutating recovery, then reconcile the working directory, snapshots, commit history and pending integration per workers.md. Apply these checks to old contracts too. Ask the Git question again only when the repository changed from outside. A recorded done ticket is never blindly replayed; cap and deadline stops remain stopped.
 
 Reconcile the decision register and affected-ticket coverage too. Missing legacy final-review identity/evidence means pending, not an assumed PASS; compare the actual base/candidate/spec with reviewed fingerprints before reusing a verdict. Preserve ticket acceptance history while re-verifying affected work.
 
@@ -103,7 +104,7 @@ One screen. Verified facts only; a ticket without a reviewer PASS and resolved d
 **First thing to do:** <one action>
 
 **Done** <n> · **Waiting for you** <n> · **Failed** <n> · **Not started** <n>
-Time <start>–<end> · Quota waits <count> (<minutes>) · Usage now <remaining>%
+Time <start>–<end> · Quota waits <count> (<minutes>) · Usage <remaining>% | untracked
 Longest attempts <ticket/role/attempt, elapsed and slowest command or wait> · Execution interruptions <count, reason and recovery state>
 
 **Whole goal:** <verified | incomplete> · **Final review:** <pending | pass | findings | blocked> · Candidate/base/spec: <identities> · Evidence / remaining action: <reference>

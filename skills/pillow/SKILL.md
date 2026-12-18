@@ -36,7 +36,7 @@ Record user decisions and their affected paths per [references/tickets.md](refer
 
 ## 3. Contract
 
-Write `contract.md` in the run folder and get an explicit yes. It records the approved tickets, the branch, the Git level, the tracker, the deadline, the usage figure and the stop line it implies (see [references/routing.md](references/routing.md)), the models, and what Pillow may decide alone. Answers the user already gave in the request count as answers; do not ask them again, and do not let a tool's reading override them. Ask the Git question every run; nothing is remembered between nights:
+Write `contract.md` in the run folder and get an explicit yes. It records the approved tickets, the branch, the Git level, the tracker, the deadline, the usage mode and any applicable usage figures and stop line (see [references/routing.md](references/routing.md)), the models, and what Pillow may decide alone. Answers the user already gave in the request count as answers; do not ask them again, and do not let a tool's reading override them. Ask the Git question every run; nothing is remembered between nights:
 
 ```
 L0  no commits — leave diffs in the worktree for the user to integrate
@@ -65,13 +65,13 @@ Journal each worker attempt before spawn and supervise it and its command trees 
 
 Print one line per event in the chat (`▶ 02 dispatched`, `✔ 02 PASS round 1 → merged a1b2c3d`, `⏸ 04 parked: …`, `⏳ quota 14% → handoff, wake 05:00`). Never dump diffs or transcripts into the main session.
 
-Before claiming the whole goal is complete, require a fresh whole-run review of the current cumulative candidate per [references/workers.md](references/workers.md). Record its base, candidate/spec identity and verdict in the runlog. Queue empty or combined build/test PASS is insufficient; changes after review invalidate that verdict. Permission, cap and deadline still apply: if review cannot finish, report it pending with accepted tickets preserved. L2 pushes and L3 draft updates retain their existing gates; final PASS grants no permission to publish a PR or merge it.
+Before claiming the whole goal is complete, require a fresh whole-run review of the current cumulative candidate per [references/workers.md](references/workers.md). Record its base, candidate/spec identity and verdict in the runlog. Queue empty or combined build/test PASS is insufficient; changes after review invalidate that verdict. If the applicable dispatch gates prevent review from finishing, report it pending with accepted tickets preserved. L2 pushes and L3 draft updates retain their existing gates; final PASS grants no permission to publish a PR or merge it.
 
 ## 5. Handoff and resume
 
 When the loop stops with unfinished work, including unresolved attempts or pending final review, write `handoff.md` per [references/runlog.md](references/runlog.md). Record why it stopped, the reset time if quota, the exact frontier and recovery state, and the next steps as a numbered list.
 
-For a quota stop, schedule a wake only when eligible under [references/routing.md](references/routing.md). On waking, re-read the handoff and cap ledger, refresh usage, and continue only while the deadline and per-run cap permit it. A cap or deadline stop ends this run; quota resets do not reopen it. If wake-up is unavailable, stop and tell the user to run `/pillow resume <run-folder>`. Every resume rechecks current-host permissions and execution readiness, including old contracts. Reconcile actual attempts, command trees, recovery and integration before continuing the frontier. Ask the Git question again only when the repository changed from outside.
+For a quota stop, schedule a wake only when eligible under [references/routing.md](references/routing.md). On waking, re-read the handoff and apply the usage mode saved in the contract. In tracked mode, reload the cap ledger and refresh usage before dispatch. A cap or deadline stop ends this run; quota resets do not reopen it. If wake-up is unavailable, stop and tell the user to run `/pillow resume <run-folder>`. Every resume rechecks current-host permissions and execution readiness, including old contracts. Reconcile actual attempts, command trees, recovery and integration before continuing the frontier. Ask the Git question again only when the repository changed from outside.
 
 ## 6. Morning report
 

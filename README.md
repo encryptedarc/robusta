@@ -196,7 +196,9 @@ Pillow does not merge pull requests, force-push, or change issue and work-item s
 
 ### Quota and resume
 
-Pillow checks quota before starting work and tracks a per-run usage cap against an agreed quota window. Quota resets do not replenish that cap. The review reserve can finish the required whole-run review at ≥15% and <30% remaining when time and cap permit, but cannot start a correction maker below 30%; below 15% dispatch stops. When a usage tool is available, Pillow refreshes its readings; otherwise it starts from figures you provide and estimates subsequent consumption.
+By default, Pillow checks quota before starting work and tracks a per-run usage cap against an agreed quota window. Quota resets do not replenish that cap. The review reserve can finish the required whole-run review at ≥15% and <30% remaining when time and cap permit, but cannot start a correction maker below 30%; below 15% dispatch stops. When a usage tool is available, Pillow refreshes its readings; otherwise it starts from figures you provide and estimates subsequent consumption.
+
+Choose **Skip usage checks and run** when asked, or include it in your initial request. Pillow skips usage readings and its per-run cap for that run, including after resume. The approved deadline and the provider's actual quota limit still apply.
 
 Automatic continuation after a quota reset requires a scheduling capability in the host environment, a reset before the approved deadline, and remaining run budget. If automatic continuation is unavailable, Pillow saves a handoff; eligible runs can be resumed manually using the commands above. Reaching the deadline or usage cap ends the run.
 
