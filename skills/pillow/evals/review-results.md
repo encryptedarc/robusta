@@ -86,7 +86,13 @@ Eight assertions executed with Node.js and real Git inside disposable repositori
 7. Eval 22: unchanged HEAD with changed L0 bytes produces a different candidate fingerprint.
 8. Eval 23: plain-folder manifests detect binary additions/deletions while preserving user baseline bytes.
 
-## Validation and limits
+## Current catalog validation
+
+The [catalog](evals.json) contains 33 active cases in `evals` and one historical case, ID 2, in `retired`. The two arrays contain 34 unique IDs in total. The active case contents and order match the preceding catalog after the retirement. Every declared fixture path resolves from the repository root.
+
+This entry records a static catalog check. A fresh behavioral run of the current active catalog is pending.
+
+## Historical validation and limits
 
 Behavior samples test decisions, not unattended tool execution. Filesystem fixtures test specific Git/snapshot claims, not an automated coordinator. The repository has no application build or automated behavioral-eval runner. Plugin/JSON/link/template/script validation and independent final-review outcomes are recorded below as they are completed. No plugin version bump, publication, cache overwrite or installation is part of this change; verify the actual loaded revision after a separately authorized update/new session.
 

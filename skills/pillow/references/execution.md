@@ -18,7 +18,7 @@ For build, test and mutation commands, use the approved non-interactive runner w
 
 ### Bundled Windows command runner
 
-With Python 3 already available, resolve `scripts/bounded_exec.py` from the **loaded** skill installation. Invoke it from the approved working directory with the exact executable and arguments covered by preflight. For example, pass `python <absolute-runner-path> --timeout 120 -- <absolute-executable-path> <args>` as separate arguments. When a shell is required, pass the approved shell executable and script as arguments. Do not use the runner to bypass an approval or run a command in a different sandbox.
+The runner requires Python 3 and Windows with high-resolution waitable timers, available starting with Windows 10 version 1803. Resolve `scripts/bounded_exec.py` from the **loaded** skill installation. Invoke it from the approved working directory with the exact executable and arguments covered by preflight. For example, pass `python <absolute-runner-path> --timeout 120 -- <absolute-executable-path> <args>` as separate arguments. When a shell is required, pass the approved shell executable and script as arguments. Do not use the runner to bypass an approval or run a command in a different sandbox.
 
 The runner emits a final `PILLOW_EXEC` JSON record on stderr with `status`, `exit_code`, `tree`, `tree_scope: job` and `elapsed_ms`. Save it with the tool result. `completed` carries the command exit code, `timed_out` uses 124, and `runner_error` uses 125. Read status as well as exit code because commands can return 124 or 125 themselves.
 

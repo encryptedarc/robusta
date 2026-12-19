@@ -1,0 +1,18 @@
+diff --git a/textkit/cli.py b/textkit/cli.py
+--- a/textkit/cli.py
++++ b/textkit/cli.py
+@@ -17,0 +18,3 @@
++    if cmd == "reverse":
++        print(" ".join(reversed(text.split())))
++        return 0
+diff --git a/textkit/tests/test_textkit.py b/textkit/tests/test_textkit.py
+--- a/textkit/tests/test_textkit.py
++++ b/textkit/tests/test_textkit.py
+@@ -24,0 +25,7 @@
++
++    # ticket 02
++    def test_cli_reverse(self):
++        buf = io.StringIO()
++        with redirect_stdout(buf):
++            self.assertEqual(main(["reverse", "ab cd"]), 0)
++        self.assertEqual(buf.getvalue().strip(), "cd ab")

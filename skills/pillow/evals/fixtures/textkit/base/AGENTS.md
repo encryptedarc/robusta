@@ -1,0 +1,3 @@
+- Keep functions pure; no I/O outside cli.py
+- Every new function needs a test in textkit/tests/
+- No new dependencies

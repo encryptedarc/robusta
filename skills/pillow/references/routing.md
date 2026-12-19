@@ -40,15 +40,18 @@ On resume from a legacy ledger, reconstruct the last confirmed reading and cumul
 
 For example, 70% → 45% spends 25 points; after reset the first reading is 92%, adding 8, for 33 spent. With cap 40, only 7 points remain in the run budget. The bedtime stop line (30% for 70 minus 40) applies only before that reset; recompute it from the new reading and unspent cap. Reaching the cap ends this run even if account quota later resets. If a reset or window identity cannot be reconciled, hand off instead of assuming fresh budget.
 
-### Budget gate — before every dispatch in tracked mode
+### Budget gate
 
-| Lowest remaining | Action |
-|------------------|--------|
-| ≥ 30% | dispatch sequentially at 30–40%; above 40% independent L1–L3 tickets may run in parallel; L0 stays sequential |
-| ≥ 15% and < 30% | run no new maker; finish reviews/integrations, including the required whole-run review of accepted work if the remaining reserve, cap and time can cover it; otherwise hand off |
-| < 15%, limit reached, or unknown | stop dispatching; go to handoff |
-| per-run cap reached (default 40 points of the contract's cap window) | end the run; a quota reset does not replenish this cap |
+Before every dispatch in tracked mode, apply the first matching row.
 
-Before each maker wave, budget the wave and in-flight work plus the remaining required reviews, integration and cleanup. Set aside the contract's whole-run review allowance first. Shrink the wave or finish pending reviews if the planned work would exhaust the cap, cross a phase's quota floor or miss the deadline. Recalculate at every dispatch. The 15-point reserve permits finishing reviews and integration within the cap and deadline; no correction maker starts below 30%, and no new worker starts below 15%.
+| Condition | Action |
+|-----------|--------|
+| Per-run cap reached (default 40 points of the contract's cap window) | End the run. A quota reset does not replenish the run cap. |
+| Lowest remaining < 15%, limit reached, or unknown | Stop dispatch and hand off. |
+| Lowest remaining ≥ 15% and < 30% | Use the reserve for reviews and integration, including the required whole-run review of accepted work. Hand off if the reserve, cap or time cannot cover the work. Defer all maker dispatch, including corrections. |
+| Lowest remaining ≥ 30% and ≤ 40% | Dispatch sequentially. |
+| Lowest remaining > 40% | Independent L1–L3 tickets may run in parallel. L0 runs sequentially. |
+
+Before each maker wave, budget the wave and in-flight work plus the remaining required reviews, integration and cleanup. Set aside the contract's whole-run review allowance first. Shrink the wave or finish pending reviews if the planned work would exhaust the cap, cross a phase's quota floor or miss the deadline. Recalculate at every dispatch.
 
 A worker that dies mid-ticket loses what it spent; the gate is cheaper than the retry. Persist the ledger before handoff and load it on resume. For a quota wait, use the reset of the window actually blocking dispatch. Schedule a wake only if that reset is before the deadline and the run cap still permits work; otherwise write the final report with remaining tickets not started. Recheck every window after waking. A cap or deadline stop cannot auto-resume within this contract.

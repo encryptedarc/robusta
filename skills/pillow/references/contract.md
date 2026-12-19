@@ -27,7 +27,7 @@ Git
 Time and budget
 - When is the user back? That is the deadline: no new ticket starts that cannot finish before it, and auto-resume stops there.
 - Apply an explicit request to skip usage tracking from the initial prompt or contract interview. Whenever asking the user for remaining usage (including a refresh), offer these choices together, with A recommended. Record the selected mode for this run in `contract.md`. If the user switches modes after initial approval, record their explicit choice and when it took effect.
-  - **A. Track usage.** Provide the remaining percentage and reset time. The user's figure wins if they gave one. Choose the window for the per-run cap (weekly when available), default 40 points, and record its identity and the initial stop line. Carry spent points across resets per [routing.md](routing.md).
+  - **A. Track usage.** Provide the remaining percentage and reset time. The user's figure wins if they gave one. Choose the window for the per-run cap (weekly when available), apply the default in the [budget gate](routing.md#budget-gate) unless the user specifies a cap, and record the window identity and initial stop line. Carry spent points across resets per [routing.md](routing.md).
   - **B. Skip usage checks and run.** Record `Usage mode: untracked` without asking for a percentage or reset time. The run uses the approved deadline and the other dispatch gates. The provider still enforces its own quota.
 - Model tiers: if a per-machine model file exists, confirm it; otherwise the agent's configured default for every tier. Frontier models only if named here.
 

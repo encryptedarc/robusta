@@ -1,0 +1,52 @@
+name: Pillow runner tests
+
+on:
+  push:
+    paths:
+      - 'skills/pillow/**'
+      - '.github/workflows/pillow-runner-tests.yml'
+  pull_request:
+    paths:
+      - 'skills/pillow/**'
+      - '.github/workflows/pillow-runner-tests.yml'
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+
+defaults:
+  run:
+    working-directory: skills/pillow
+
+jobs:
+  unit-tests:
+    name: Unit tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Run unit tests
+        run: >-
+          python -B -m unittest -v
+          evals.test_bounded_exec.BoundedExecCliTests
+          evals.test_bounded_exec.BoundedExecDeadlineTests
+          evals.test_bounded_exec.BoundedExecReceiptTests
+
+  integration-tests:
+    name: Integration tests (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Run Windows integration tests
+        run: python -B -m unittest -v evals.test_bounded_exec.BoundedExecTests
