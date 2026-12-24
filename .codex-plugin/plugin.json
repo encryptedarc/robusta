@@ -1,17 +1,17 @@
 {
   "name": "robusta",
   "version": "0.5.0",
-  "description": "Drip, Pillow, and OCR Lens for Claude Code and Codex.",
+  "description": "Drip, Pillow, RSI, and OCR Lens for Claude Code and Codex.",
   "author": {
     "name": "Encrypted Arc"
   },
   "repository": "https://github.com/encryptedarc/robusta",
-  "keywords": ["orchestration", "engineering", "drip", "pillow", "ocr", "presentation"],
+  "keywords": ["orchestration", "engineering", "drip", "pillow", "rsi", "ocr", "presentation"],
   "skills": "./skills/",
   "interface": {
     "displayName": "Robusta",
     "shortDescription": "Engineering workflows and OCR Lens",
-    "longDescription": "Coordinate workers through Orca with Drip, run an approved engineering queue with Pillow, or use OCR Lens to map receipt images to OCR JSON in interactive offline HTML presentations.",
+    "longDescription": "Coordinate workers through Orca with Drip, run an approved engineering queue with Pillow, improve one piece of work through measured iterations with RSI, or map receipt images to OCR JSON in interactive offline HTML presentations with OCR Lens.",
     "developerName": "Encrypted Arc",
     "category": "Developer Tools"
   }

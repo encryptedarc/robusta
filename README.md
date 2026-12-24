@@ -4,17 +4,18 @@
 
 # Robusta
 
-Robusta is an installable plugin that bundles Drip, Pillow, and OCR Lens for Claude Code and Codex. Coordinate engineering work or create interactive presentations that map document images to OCR JSON fields. The skills run within your agent session and use its available tools and permissions.
+Robusta is an installable plugin that bundles Drip, Pillow, RSI, and OCR Lens for Claude Code and Codex. Coordinate engineering work, improve one piece of work against a measurable goal, or create interactive presentations that map document images to OCR JSON fields. The skills run within your agent session and use its available tools and permissions.
 
 | Skill | Purpose | Requirements |
 | --- | --- | --- |
 | [Drip](#drip-requirements) | Coordinate supervised work across Claude and Codex workers, selecting a provider based on available quota | Orca Desktop, its CLI, and at least one supported agent CLI |
 | [Pillow](#pillow-requirements) | Execute an approved work queue while you are away, with separate implementation and review steps | Claude Code or Codex with subagent and shell support |
+| [RSI](#rsi) | Improve one piece of work by measuring a baseline, comparing solutions, and checking the result | Claude Code or Codex with tools to measure the work and a separate workspace |
 | [OCR Lens](#ocr-lens) | Map receipt or document images to OCR JSON fields in one interactive offline HTML file | Claude Code or Codex with image and shell tools; Node.js |
 
 ## Install
 
-Install `robusta` once to get all three skills. The commands below use the marketplace published from this repository.
+Install `robusta` once to get all four skills. The commands below use the marketplace published from this repository.
 
 ### Claude Code
 
@@ -45,10 +46,10 @@ In Codex Desktop, the registered marketplace is also available in the plugin bro
 
 ### Invoke the skills
 
-| Agent | Drip | Pillow | Resume Pillow | OCR Lens |
-| --- | --- | --- | --- | --- |
-| Claude Code | `/robusta:drip <task>` | `/robusta:pillow <task>` | `/robusta:pillow resume <run-folder>` | `/robusta:ocr-lens <image/JSON pairs>` |
-| Codex | `$drip <task>` | `$pillow <task>` | `$pillow resume <run-folder>` | `$ocr-lens <image/JSON pairs>` |
+| Agent | Drip | Pillow | Resume Pillow | RSI | OCR Lens |
+| --- | --- | --- | --- | --- | --- |
+| Claude Code | `/robusta:drip <task>` | `/robusta:pillow <task>` | `/robusta:pillow resume <run-folder>` | `/robusta:rsi <improvement goal>` | `/robusta:ocr-lens <image/JSON pairs>` |
+| Codex | `$drip <task>` | `$pillow <task>` | `$pillow resume <run-folder>` | `$rsi <improvement goal>` | `$ocr-lens <image/JSON pairs>` |
 
 If you previously copied these skills into your agent's skills directory, remove the old copies after verifying the plugin installation to avoid loading duplicate skills. For plugin installations, use the invocation above wherever a skill's instructions show the standalone `/pillow` shorthand.
 
@@ -211,6 +212,18 @@ Example request:
 ```
 
 Pillow will confirm the remaining run details before starting. For the full procedure, see the [Pillow skill](skills/pillow/SKILL.md).
+
+## RSI
+
+Use RSI for a single improvement goal, such as speeding up a query or making a prompt more reliable. It traces the target from a real entry point, establishes a baseline, and compares at least two solutions against the same measure. The result includes the evidence and any limits on what was verified. Use Pillow for an unattended queue of separate tickets.
+
+RSI can work in a Git checkout or a plain folder. To keep your files untouched, ask for a patch or candidate files only.
+
+```text
+/robusta:rsi Reduce orders query latency by 30% on representative datasets while preserving results and ordering.
+```
+
+See the [RSI skill](skills/rsi/SKILL.md), [measurement guide](skills/rsi/references/measuring.md), and [record and report guide](skills/rsi/references/record.md).
 
 ## OCR Lens
 
